@@ -5,7 +5,7 @@ Ecole42-42SEOUL
 # Index
 1. [Libft : C 라이브러리 및 링크드리스트 구현 ](#-libft--c-라이브러리-및-링크드리스트-구현)
 2. [File processing : Get Next Line ](#-file-processing--get-next-line)
-3. [Network ](#-Network)  
+3. [Netwhat : Network ](#-Network)  
 4. [Printf : Mimic the real printf ](#-printf--mimic-the-real-printf)
 5. [Java ](#-Java)
 6. [Push Swap : algorithm, sorting ](#-push-swap)
