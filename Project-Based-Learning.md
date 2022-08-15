@@ -3,19 +3,23 @@ Ecole42-42SEOUL
     Cadet : May 3rd, 2021~    
 
 # Index
-1. [Libft : C 라이브러리 및 링크드리스트 구현 ](#libft--c-라이브러리-및-링크드리스트-구현)
-2. [File processing : Get Next Line ](#file-processing--get-next-line)
-3. [Network ](#network)  
-4. [Printf : Mimic the real printf ](#printf--mimic-the-real-printf)
-5. [Java ](#Java)
-6. [Push Swap ](#push-swap)
+1. [Libft : C 라이브러리 및 링크드리스트 구현 ](#-libft--c-라이브러리-및-링크드리스트-구현)
+2. [File processing : Get Next Line ](#-file-processing--get-next-line)
+3. [Network ](#-Network)  
+4. [Printf : Mimic the real printf ](#-printf--mimic-the-real-printf)
+5. [Java ](#-Java)
+6. [Push Swap : algorithm, sorting ](#-push-swap)
+7. [Minitalk : UNIX signals ](#-Minitalk)
+8. [So Long : 2D game, miniLibX  ](#-So-long)
+
+
 ______________________________________________________________
 
 <br>  
 <br>  
 <br>  
 
-## Libft : C 라이브러리 및 링크드리스트 구현  
+# 🚨 Libft : C 라이브러리 및 링크드리스트 구현  
   * [배운내용들 ](#배운내용들)
   * [Part1 : C Library Function ](#part1--c-library-function)
   * [Part2 : Additional Function ](#part2--additional-function)
@@ -222,10 +226,12 @@ typedef struct		s_list
 | **Return value**          | The new list.  NULL if the allocation fails. | 
 | **Description**           | Iterates the list ’lst’ and applies the function ’f’ to the content of each element.  Creates a newlist resulting of the successive applications of the function ’f’.  The ’del’ function is used to delete the content of an element if needed.|
    
+[⬆️ Go To Index ](#Index)
+
 <br>
 <br>
 
-## File processing : Get Next Line
+# 🚨 File processing : Get Next Line
 ### file descriptor
     file descriptor 의 값(fd) = 프로세스가 유지하고 있는 FD Table의 index   
 - FD Table의 각 칸들은 FD Flag와 File Table Pointer를 가지고 있음
@@ -240,12 +246,14 @@ typedef struct		s_list
    
 - OPEN_MAX (limits.h)   
 (기본적으로 할당되는 파일 디스크립터를 포함) OS가 동시에 열 수 있는 최대 파일 개수를 알려주는 환경 변수 
-   
+
+[⬆️ Go To Index ](#Index)
       
 <br>
 <br>   
 
-## Network    
+# 🚨 Network
+
 * [IP address ](#ip-address)   
 * [IP Class ](#ip-class)  
 * [Default Gateway ](#default-gateway)    
@@ -553,10 +561,12 @@ DNS = Domain Name System
 + ICMP : TCP/IP에서 IP 패킷을 처리할 때 발생되는 문제를 알려주는 프로토콜.   
 ICMP는 해당 호스트가 없거나, 해당 포트에 대기중에 서버 프로그램이 없는 등의 에러 상황이 발생할 경우 IP헤더에 기록되어 있는 출발지 호스트로 이러한 에러에 대한 상황을 보내주는 역할을 수행함
 
+[⬆️ Go To Index ](#Index)
+
 <br>
 <br>
 
-## Printf : Mimic the real printf
+# 🚨 Printf : Mimic the real printf
    
 * [C Variadic Macros ](#c-variadic-macros)
    
@@ -627,22 +637,26 @@ int main(){
 > 
 > 1 3 2 4
 
+[⬆️ Go To Index ](#Index)
+
 <br>
 <br>
 
-## Java
+# 🚨 Java
 1. [서론 (전반적인 내용)](https://velog.io/@hsw08/javapreview)
 2. [기본 문법](https://velog.io/@hsw08/Java-basic-grammar)
 3. [예외 처리](https://velog.io/@hsw08/Java-exception-handling)
 4. [객체 지향 문법](https://velog.io/@hsw08/Java-oop)
 5. [interface](https://www.notion.so/hansw/interface-9bad144b2fff44c798755d4152e64736)
 
+[⬆️ Go To Index ](#Index)
+
 <br>
 <br>
 --------------------------------
 
 
-## Push Swap
+# 🚨 Push Swap
 
 ## 1. Subject 설명
 
@@ -875,3 +889,219 @@ WHILE stack B is not empty
 - 참고자료
     
     [https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a](https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a)
+
+[⬆️ Go To Index ](#Index)
+
+-----
+
+# 🚨 Minitalk
+
+- signal()
+    
+    [C언어 시그널 처리 방법을 설정 함수 signal()](https://badayak.com/entry/C%EC%96%B8%EC%96%B4-%EC%8B%9C%EA%B7%B8%EB%84%90-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EB%B2%95%EC%9D%84-%EC%84%A4%EC%A0%95-%ED%95%A8%EC%88%98-signal?category=887532)
+    
+
+### sigaction() 함수
+
+> sigaction() 함수는 [signal()](https://badayak.com/4447)보다 향상된 기능을 제공하는 시그널 처리를 결정하는 함수
+> 
+- 헤더: signal.h
+- 형태: **int** sigaction(**int** signum, **const** **struct** sigaction *act, **struct** sigaction *oldact)
+- 인수
+**int** signum 시그널 번호 
+**struct** sigaction *act 설정할 행동. 즉, 새롭게 지정할 처리 행동 
+**struct** sigaction *oldact 이전 행동, 이 함수를 호출하기 전에 지정된 행동 정보가 입력됩니다.
+- 반환 
+**int** 0 == 성공, -1 == 실패
+
+### sigaction 구조체
+
+sigaction 함수를 사용하기 위해서 프로그램 코드 내부에 선언하여야 한다.
+
+```c
+struct sigaction {
+    void (*sa_handler)(int);    // 시그널을 처리하기 위한 핸들러. 
+                                // SIG_DFL, SIG_IGN 또는 핸들러 함수
+    void (*sa_sigaction)(int, siginfo_t *, void *); // 밑의 sa_flags가 SA_SIGINFO일때
+                                                    // sa_handler 대신에 동작하는 핸들러
+    sigset_t sa_mask;             // 시그널을 처리하는 동안 차단할 시그널 집합의 마스크
+    int sa_flags;                 
+    void (*sa_restorer)(void);    // 사용해서는 안됨
+}
+```
+
+- sa_flags
+    
+    
+    | 옵션 | 의미 |
+    | --- | --- |
+    | SA_NOCLDSTOP | signum이 SIGCHILD일 경우, 자식 프로세스가 멈추었을 때, 부모 프로세스에 SIGCHILD가 전달되지 않는다. |
+    | SA_ONESHOT, 
+    SA_RESETHAND | 시그널을 받으면 설정된 행도을 취하고 시스템 기본 설정인 SIG_DFL로 재설정된다. |
+    | SA_RESTART | 시그널 처리에 의해 방해 받은 시스템 호출은 시그널 처리가 끝나면 재시작한다. |
+    | SA_NOMASK,
+    SA_NODEFER | 시그널을 처리하는 동안에 전달되는 시그널은 블록되지 않는다. |
+    | SA_SIGINFO | 이 옵션이 사용되면 sa_handler대신에 sa_sigaction이 동작되며, sa_handler 보다 더 다양한 인수를 받을 수 있습니다. sa_sigaction이 받는 인수에는 시그널 번호, 시그널이 만들어진 이유, 시그널을 받는 프로세스의 정보입니다. |
+
+<aside>
+💡 시그널 두개로 문자열 전송 ? 비트 연산 (SIGUSR1 = 1, SIGUSR2 = 0)
+
+</aside>
+
+## 보너스
+
+[https://jeongdowon.medium.com/unicode와-utf-8-간단히-이해하기-b6aa3f7edf96](https://jeongdowon.medium.com/unicode%EC%99%80-utf-8-%EA%B0%84%EB%8B%A8%ED%9E%88-%EC%9D%B4%ED%95%B4%ED%95%98%EA%B8%B0-b6aa3f7edf96) 
+
+- 참고자료
+    
+    [https://github.com/yassine-khadiri/minitalk](https://github.com/yassine-khadiri/minitalk)
+
+
+[⬆️ Go To Index ](#Index)
+
+-----
+
+# 🚨 So Long
+
+![syllabus](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/4453aee3-b18c-4aef-9ab0-a01cf4121b78/Screen_Shot_2022-04-27_at_6.20.44_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T111856Z&X-Amz-Expires=86400&X-Amz-Signature=b2a5aa9211bb5e201f5a794cad1df0c96a30f795e8624966aedb2f703d948b35&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-04-27%2520at%25206.20.44%2520PM.png%22&x-id=GetObject)
+
+• miniLibX
+• The use of images of the minilibX is strongly recommended.
+
+- map
+    - **0 =** empty space
+    - **1 =** wall
+    - **C = a** collectible
+    - **E =** map exit
+    - **P =** player’s starting position.
+    
+    ![map ex](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/dabb8f5a-14ca-4a22-955a-684c05511d0a/Screen_Shot_2022-04-27_at_6.23.23_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T111921Z&X-Amz-Expires=86400&X-Amz-Signature=1e33191a988602aaf7e4281e634e751e1c164ae2908d4641fb8c73e61d32e04d&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-04-27%2520at%25206.23.23%2520PM.png%22&x-id=GetObject)
+    
+    ↔ "Error\n”
+    
+
+```cpp
+typedef struct s_game
+{
+	void	*mlx;
+	void	*win;
+	void	*img;
+	int		win_h;
+	int		win_w;
+	int		x_player;
+	int		y_player;
+	int		movement;
+	char	**map; // 읽어드린 map을 '\n'단위로 잘라서 저장
+	int		coll;
+}		t_game;
+```
+
+### 초기화
+
+```cpp
+void	game_init(t_game *game)
+{
+	game->coll = 0;
+	game->movement = 0;
+	game->win_w = ft_strlen(game->map[0]);
+	game->win_h = load_height(game->map);
+	game->enemy.sign = 1;
+	game->enemy.count = 0;
+	game->enemy.move = 0;
+	game->enemy.sleep = 5;
+	game->enemy.s_move = 60;
+}
+```
+
+### int mlx_loop(void *mlx_ptr);
+
+- 무한 루프를 돌려서 프로그램에서 임의로 정의한 이벤트가 발생하는 것을 기다린다.
+- mlx_ptr에 mlx_init() 함수로 리턴 받은 MLX instance의 위치를 입력한다.
+
+### int mlx_loop_hook(void *mlx_ptr, int (*funct_ptr)(), void *param);
+
+- 이벤트 발생 조건 없이 (*funct_ptr)()에 매개변수로 입력된 함수를 무한대로 실행함.
+- mlx_ptr에 mlx_init() 함수로 리턴 받은 MLX instance의 위치를 입력한다.
+- param : 함수 내에서 쓰일 변수들을 입력 (쓰일 변수가 많을 경우, 구조체로 묶어서 입력함)
+
+### int mlx_hook(void win_ptr, int x_event, int x_mask, int (funct)(), void *param);
+
+- X11은 간단히 말해서 MiniLibX 라이브러리 사용자가 쉽게 정의할 수 있는 event들을 활용하는 라이브러리이다.
+- x_event : X11 라이브러리에서 정의된 event이다. 발생시키고 싶은 이벤트를 mlx_hook 함수의 매개변수로서 int형으로 입력하면 된다.
+    
+    ```
+    - event list
+    02: KeyPress
+    03: KeyRelease
+    04: ButtonPress
+    05: ButtonRelease
+    06: MotionNotify
+    07: EnterNotify
+    08: LeaveNotify
+    09: FocusIn
+    10: FocusOut
+    11: KeymapNotify
+    12: Expose
+    13: GraphicsExpose
+    14: NoExpose
+    15: VisibilityNotify
+    16: CreateNotify
+    17: DestroyNotify
+    18: UnmapNotify
+    19: MapNotify
+    20: MapRequest
+    21: ReparentNotify
+    22: ConfigureNotify
+    23: ConfigureRequest
+    24: GravityNotify
+    25: ResizeRequest
+    26: CirculateNotify
+    27: CirculateRequest
+    28: PropertyNotify
+    29: SelectionClear
+    30: SelectionRequest
+    31: SelectionNotify
+    32: ColormapNotify
+    33: ClientMessage
+    34: MappingNotify
+    35: GenericEvent
+    36: LASTEvent
+    ```
+    
+- x_mask : 보통 0을 입력함.
+    
+    ```
+    - mask list
+    NoEventMask 0L
+    KeyPressMask (1L<<0)
+    KeyReleaseMask (1L<<1)
+    ButtonPressMask (1L<<2)
+    ButtonReleaseMask (1L<<3)
+    EnterWindowMask (1L<<4)
+    LeaveWindowMask (1L<<5)
+    PointerMotionMask (1L<<6)
+    PointerMotionHintMask (1L<<7)
+    Button1MotionMask (1L<<8)
+    Button2MotionMask (1L<<9)
+    Button3MotionMask (1L<<10)
+    Button4MotionMask (1L<<11)
+    Button5MotionMask (1L<<12)
+    ButtonMotionMask (1L<<13)
+    KeymapStateMask (1L<<14)
+    ExposureMask (1L<<15)
+    VisibilityChangeMask (1L<<16)
+    StructureNotifyMask (1L<<17)
+    ResizeRedirectMask (1L<<18)
+    SubstructureNotifyMask (1L<<19)
+    SubstructureRedirectMask (1L<<20)
+    FocusChangeMask (1L<<21)
+    PropertyChangeMask (1L<<22)
+    ColormapChangeMask (1L<<23)
+    OwnerGrabButtonMask (1L<<24)
+    ```
+    
+- mlx_key_hook과의 차이 : mlx_key_hook는 key를 누를때마다 이벤트가 일시적으로 발생하지만, mlx_hook는 누르고있는 상태에서 이벤트가 무한히 반복된다.
+- win_ptr에 mlx_new_window 함수로 리턴 받은 값을 입력한다.
+- param : 함수 내에서 쓰일 변수들을 입력 (쓰일 변수가 많을 경우, 구조체로 묶어서 입력함)
+
+[⬆️ Go To Index ](#Index)
