@@ -673,7 +673,7 @@ int main(){
         - rrr : rra and rrb at the same time.
 - 입출력 예시
     
-    ![Screen Shot 2022-01-06 at 7.00.51 PM.png](Push%20swap%205e6b0970f5da4be483b77bd43b11fb54/Screen_Shot_2022-01-06_at_7.00.51_PM.png)
+    ![input example](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/a31b5b51-79ff-450f-b6ad-ef5c5f83513f/Screen_Shot_2022-01-06_at_7.00.51_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T103706Z&X-Amz-Expires=86400&X-Amz-Signature=37dddc34e0dabae0c57da62b0b2c9d79d5dc99cbd89d23981f034d5d5182dd41&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-01-06%2520at%25207.00.51%2520PM.png%22&x-id=GetObject)
     
 
 ### 1-2. Bonus part : `checker`
@@ -682,7 +682,7 @@ int main(){
 - 그 외에 “KO” 출력
 - standard error(주어진 숫자가 정수가 아닌 경우, 정수범위를 넘어가는 경우, 정수에 중복이 있는 경우, 출력된 명령어의 형식이 잘못된 경우) → “ERROR” 출력
 
-![Screen Shot 2022-01-06 at 7.06.05 PM.png](Push%20swap%205e6b0970f5da4be483b77bd43b11fb54/Screen_Shot_2022-01-06_at_7.06.05_PM.png)
+![error example](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d8d69552-dae2-459a-88e6-7a72597940a4/Screen_Shot_2022-01-06_at_7.06.05_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T103808Z&X-Amz-Expires=86400&X-Amz-Signature=1880535724eb43fa4888ad26e57011ce5388db8dbe6bf2cb58df3a13020f3c8e&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-01-06%2520at%25207.06.05%2520PM.png%22&x-id=GetObject)
 
 ## 2. 알고리즘 설명(push_swap)
 
