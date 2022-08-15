@@ -11,7 +11,7 @@ Ecole42-42SEOUL
 6. [Push Swap : algorithm, sorting ](#-push-swap)
 7. [Minitalk : UNIX signals ](#-Minitalk)
 8. [So Long : 2D game, miniLibX  ](#-So-long)
-
+9. [Philosophers : multi-thread/process, mutex, semaphore ](#-Philosophers)
 
 ______________________________________________________________
 
@@ -1103,5 +1103,207 @@ void	game_init(t_game *game)
 - mlx_key_hook과의 차이 : mlx_key_hook는 key를 누를때마다 이벤트가 일시적으로 발생하지만, mlx_hook는 누르고있는 상태에서 이벤트가 무한히 반복된다.
 - win_ptr에 mlx_new_window 함수로 리턴 받은 값을 입력한다.
 - param : 함수 내에서 쓰일 변수들을 입력 (쓰일 변수가 많을 경우, 구조체로 묶어서 입력함)
+
+[⬆️ Go To Index ](#Index)
+
+----
+
+# 🚨 Philosophers
+
+
+• Each philosopher should be a thread.
+• To prevent philosophers from duplicating forks, you should protect the forks state with a mutex for each of them.
+
+ 
+- argument
+    
+    number_of_philosophers time_to_die time_to_eat time_to_sleep [number_of_times_each_philosopher_must_eat]
+    
+    - number_of_philosophers: The number of philosophers and also the number of forks.
+    - time_to_die (in milliseconds): If a philosopher didn’t start eating time_to_die milliseconds since the beginning of their last meal or the beginning of the sim- ulation, they die.
+    - time_to_eat (in milliseconds): The time it takes for a philosopher to eat. During that time, they will need to hold two forks.
+    - time_to_sleep (in milliseconds): The time a philosopher will spend sleeping.
+    - number_of_times_each_philosopher_must_eat (optional argument): If all philosophers have eaten at least number_of_times_each_philosopher_must_eat times, the simulation stops. If not specified, the simulation stops when a philosopher dies.
+- philosophers do only one thing among eat, think, sleep
+    - when eating - needs 2 forks
+        - There is one fork between each pair of philosophers. Therefore, if there are several
+        philosophers, each philosopher has a fork on their left side and a fork on their right
+        side. If there is only one philosopher, there should be only one fork on the table.
+            
+            ![image.png](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/dd820f3d-3ad6-4555-bdd3-20dc11f45f74/image.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112424Z&X-Amz-Expires=86400&X-Amz-Signature=f460bcbbbf087cef6b88a2d1afce427c92270a65a9566e953723c1117ef20359&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22image.png%22&x-id=GetObject)
+
+            
+    - eating → sleeping →thinking
+- Each philosopher has a number ranging from 1 to number_of_philosophers.
+    - philosophers sit at a round table.
+    (Philosopher number 1 sits next to philosopher number number_of_philosophers, Any other philosopher number N sits between philosopher number N - 1 and philoso-
+    pher number N + 1)
+- A message announcing a philosopher died should be displayed no more than 10 ms after the actual death of the philosopher.
+- philosophers should avoid dying!
+- program must not have any **data races.**
+    - data race
+        
+        병렬 프로그래밍 하는 경우 발생 오류
+        
+        ```c
+        void update_int( int* data )
+        {
+          *a = *a + 4;
+        }
+        
+        /* 
+        a를 읽어 %o1에 저장
+        %o1에 4를 더함
+        %o1를 a에 저장
+        */
+        ```
+        
+        ```c
+        int a = 10; // a는 여러 쓰레드에서 공유가 되고있는 변수이다.
+        
+        **Thread[0]**
+        a를 읽어 %o1에 저장
+        %o1에 4를 더함
+        %o1의 값을 a에 저장
+        
+        **Thread[1]**
+        a를 읽어 %o1에 저장
+        %o1에 4를 더함
+        %o1의 값을 a에 저장
+        
+        -> 결과 : 덧셈은 두 번 이루어졌지만 a의 값은 14
+        ```
+        
+- result
+
+```
+◦ timestamp_in_ms X has taken a fork 
+◦ timestamp_in_ms X is eating
+◦ timestamp_in_ms X is sleeping
+◦ timestamp_in_ms X is thinking
+◦ timestamp_in_ms X died
+
+*X : philosopher number*
+```
+
+### Thread, Process
+
+![explanation](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d4a8aecd-cade-4681-8b66-879c41f8df3d/Screen_Shot_2022-05-07_at_1.33.27_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112454Z&X-Amz-Expires=86400&X-Amz-Signature=3bdb5d743f53fbb7a67f02aadf62042475f4a5f106eee5c138b9e70a25de4b03&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-05-07%2520at%25201.33.27%2520PM.png%22&x-id=GetObject)
+
+### mutex vs. semaphore
+
+> 프로세스 간 메시지를 전송하거나, 공유메모리를 통해 공유된 자원에 여러 개의 프로세스가 동시에 접근하면 Critical Section(여러 프로세스가 데이터를 공유하며 수행될 때, 각 프로세스에서 공유 데이터를 접근하는 프로그램 코드 블록) 문제가 발생할 수 있다. 이를 해결하기 위해 데이터를 한 번에 하나의 프로세스만 접근할 수 있도록 제한을 두는 동기화 방식을 취해야 한다. 동기화 도구에는 대표적으로 뮤텍스(Mutex)와 세마포어(Semaphore)가 있다. 이들은 모두 공유된 자원의 데이터를 여러 스레드/프로세스가 접근하는 것을 막는 역할을 한다.
+> 
+- mutex
+    
+    ![Screen Shot](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/6ca803ba-a50b-49e1-9ba3-1a9cc4943343/Screen_Shot_2022-05-06_at_11.21.14_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112543Z&X-Amz-Expires=86400&X-Amz-Signature=66916d9f1c31c1b0dd2c81b8cdcdef397c9f39a53e404b2dd14e6682164ee29c&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-05-06%2520at%252011.21.14%2520PM.png%22&x-id=GetObject)
+    
+    ![Screen Shot](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/86f9b6f0-d25a-4898-9bde-2c83bd36eecf/Screen_Shot_2022-05-06_at_11.21.25_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112608Z&X-Amz-Expires=86400&X-Amz-Signature=1730cc308fe857a0548d2dc4aac5d1a640ffbc5c7ee79d25c3bab5d74cff5dff&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-05-06%2520at%252011.21.25%2520PM.png%22&x-id=GetObject)
+    
+- semaphore
+    
+    ![Screen Shot](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/af867ec1-7aa6-4780-a667-222d7a3569a5/Screen_Shot_2022-05-06_at_11.21.45_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112632Z&X-Amz-Expires=86400&X-Amz-Signature=ca71599883031fd5e8173c36c4f017fa374a21be571f45087d39ddf662c18367&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-05-06%2520at%252011.21.45%2520PM.png%22&x-id=GetObject)
+    
+    ![Screen Shot](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/44fa18f4-bb49-4286-96da-527cde9f994b/Screen_Shot_2022-05-06_at_11.22.04_PM.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112709Z&X-Amz-Expires=86400&X-Amz-Signature=d18e00088a07800480a477594893a8167d5def79fd887dbd41d2236bf8e258a3&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Screen%2520Shot%25202022-05-06%2520at%252011.22.04%2520PM.png%22&x-id=GetObject)
+    
+
+**세마포어**는 가용한 자원의 개수로 초기화 되며 wait() 연산 수행시 **세마포어 값**
+은 감소한다. 이후 signal() 연산을 수행하면 **세마포어 값**
+은 증가한다.
+
+### 시간 측정
+
+tv_sec : 초
+
+tv_usec : 마이크로 초 (1 / 1000000초)
+
+⇒ 단위를 ms(밀리 세컨드로 통일)
+
+### named semaphroe
+
+### 함수
+
+`int pthread_create`
+
+(pthread_t *thread, 
+// 생성된 스레드를 식별하기 위해 사용되는 스레드 식별자가 저장되는 위치
+const pthread_attr_t *attr, 
+// 특성 지정, 기본 스레드 특성 사용시 NULL
+void *(*start_routine)(void *), 
+void *arg 
+//스레드 함수에 전달되는 인자
+)
+
+- return : 성공적으로 생성되면 0을 리턴한다. 실패하면 thread가 설정되지 않고 에러 값을 리턴한다.
+
+`int pthread_detach(pthread_t thread)` 
+
+**특정 스레드를 분리**한다. 스레드가 독립적으로 동작하기를 원할 때 사용한다. pthread_create()만 사용하면 스레드가 끝나도 자원이 자동으로 해제되지 않는다. pthread_join()을 같이 사용해야 자원이 해제된다. pthread_detach()는 `pthread_join()`을 사용하지 않아도 **자동으로 자원을 해제한다.**
+
+- return : 성공하면 0을 리턴하고 실패하면 에러 넘버를 리턴
+
+`int pthread_join`
+
+(pthread_t thread,  // 기다릴 스레드의 식별자
+
+void **value_ptr // `pthread_create()`의 `start_routine()`이 리턴하는 값을 넣는다.호출 스레드가 **지정된 스레드의 종료를 기다리도록** 한다.
+
+)
+
+- return : 성공적으로 호출하면 0을 리턴한다. 실패하면 에러 넘버를 리턴한다.실패하면 좀비스레드가 되고, 이 좀비스레드는 자원을 소모해서 더 이상 스레드를 생성할 수 없게 된다.
+
+`pthread_mutex_lock`, `pthread_mutex_unlock` :  성공시 0 리턴
+
+`sem_t * sem_open`
+
+(constchar * sem_name,
+int oflags,  ... );
+
+- 인자
+    
+    **sem_name**
+    
+    생성 또는 접근하고자 하는 세마포어의 이름
+    
+    **oflags**
+    
+    세마포어 생성시 플래그. 아래 두가지 조합으로 사용 가능:
+    
+    - O_CREAT
+    - O_EXCL
+    
+    !! O_RDONLY, O_RDWR, O_WRONLY 플래그는 undefined behavior를 일으킴. QNX 라이브러리는 이러한 플래그를 무시하긴 하지만 이들은 코드의 휴대성을 저하함
+    
+    **mode_t mode**
+    
+    플래그를 O_CREAT로 설정하면, `mode` 인자를 받을 수 있음. `<sys/stat.h>` 를 인클루드 하면 아래 상수들을 활용할 수 있다.
+    
+    - S_IRWXR : 그룹 접근
+    - S_IRWXO : 타인 접근
+    - S_IRWXU : 개인 접근
+    
+    **unsigned int value**
+    
+    세마포어 초기 값으로 0 보다 큰 양수여야 함. unlock된 세마포어의 수를 의미한다. 이 값은 SEM_VALUE_MAX를 초과할 수 없다.
+    
+
+`pid_t fork(void)`  
+
+- return
+    - 성공 시 - 부모 프로세스에서는 자식 프로세스의 PID값을 반환 받음, 
+                                자식 프로세스에서는 0 값을 반환 받음
+    - 실패 시 : 음수 값(-1) 반환
+
+### 멀티 스레드 vs 멀티 프로세스
+
+[https://eun-jeong.tistory.com/20](https://eun-jeong.tistory.com/20)
+
+[참고자료1.pdf](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/28a261ce-fa02-4788-8d47-acf81e5b85f0/Lecture_Notes_10_-_Pthreads.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T110311Z&X-Amz-Expires=86400&X-Amz-Signature=ce95165938fbc8fdbed1d6ecb83fa0532054bee5a0217d1ce6c67d4a2bd0c8aa&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Lecture_Notes_10_-_Pthreads.pdf%22&x-id=GetObject)
+
+[참고자료2.pdf](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/0531bfdb-0729-48c8-8e99-4d78c7c6c723/Lecture_Notes_11.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T112823Z&X-Amz-Expires=86400&X-Amz-Signature=c1614d2df8b6e93549f41afe8d41986c1e9197edcd98df514ce2f5a3790d3b17&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Lecture_Notes_11.pdf%22&x-id=GetObject)
+
+[참고자료3.pdf](https://s3.us-west-2.amazonaws.com/secure.notion-static.com/28a261ce-fa02-4788-8d47-acf81e5b85f0/Lecture_Notes_10_-_Pthreads.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAT73L2G45EIPT3X45%2F20220815%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20220815T110311Z&X-Amz-Expires=86400&X-Amz-Signature=ce95165938fbc8fdbed1d6ecb83fa0532054bee5a0217d1ce6c67d4a2bd0c8aa&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Lecture_Notes_10_-_Pthreads.pdf%22&x-id=GetObject)
+
+[https://velog.io/@jongeun/Philosophers-Day-05](https://velog.io/@jongeun/Philosophers-Day-05)
 
 [⬆️ Go To Index ](#Index)
