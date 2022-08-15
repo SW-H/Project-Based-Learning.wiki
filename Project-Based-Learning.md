@@ -357,7 +357,6 @@ Gateway = 상호 연결된 네트워크에서 Packet-Switching을 이용하는 �
    
 
 ### subnet mask 
-# [ need more !!!]
 기본 서브넷 마스크 = 넷마스크   
 메인이 아닌 어떤 가공을 통한 네트워크를 만들기 위해서 씌우는 마스크
    
