@@ -12,7 +12,8 @@ Ecole42-42SEOUL
 7. [Minitalk : UNIX signals ](#-Minitalk)
 8. [So Long : 2D game, miniLibX  ](#-So-long)
 9. [Philosophers : multi-thread/process, mutex, semaphore ](#-Philosophers)
-
+10. [Born2BeRoot : virtualization, server setting ](#-Born2BeRoot)
+11. [Minishell : Mimic the bash shell ](#-Minishell)
 ______________________________________________________________
 
 <br>  
@@ -1307,3 +1308,703 @@ int oflags,  ... );
 [https://velog.io/@jongeun/Philosophers-Day-05](https://velog.io/@jongeun/Philosophers-Day-05)
 
 [⬆️ Go To Index ](#Index)
+
+---
+
+# 🚨 Born2BeRoot
+
+- 레퍼런스
+    
+    [https://parkseunghan.notion.site/born2beroot-afdb78d74995456d9c91a4ae1be9874f](https://www.notion.so/born2beroot-afdb78d74995456d9c91a4ae1be9874f) 
+    
+    [https://velog.io/@tmdgks2222/42seoul-born2beroot-Linux-install](https://velog.io/@tmdgks2222/42seoul-born2beroot-Linux-install)
+    
+    [https://velog.io/@appti/born2beroot-Virtualbox-Debian-설치](https://velog.io/@appti/born2beroot-Virtualbox-Debian-%EC%84%A4%EC%B9%98)
+    
+    [https://tbonelee.tistory.com/m/16](https://tbonelee.tistory.com/m/16) 
+
+---
+
+### 가상머신(Virtual Machine, VM)
+
+컴퓨팅 환경을 소프트웨어로 구현한 것, 즉 컴퓨터를 에뮬레이션하는 소프트웨어
+
+- Hypervisor(=Virtual Machine Monitor, VMM)
+가상 머신을 생성﹒구동
+- 장점
+    - 다양한 OS를 제공하기 위해 멀티부팅의 어려움을 겪지 않아도 되고 각각은 서로 독립되어 있어 서로에게 영향을 미치지 않음
+    → 관리에 용이, 테스트 환경에 적합
+    - 비용 절감
+    인프라의 한 부분에서 여러 가상 환경을 실행하므로 실제 인프라 사용 공간을 크게 줄일 수 있습니다. 따라 대부분의 서버를 유지할 필요가 줄고 유지 관리 비용과 전기가 절약되어 수익이 향상됩니다.
+
+### 가상화(Virtualization)
+
+물리적인 하드웨어(HW) 장치를 논리적인 객체로 추상화 하는것
+
+= 하나의 하드웨어를 여러개 처럼 동작시키거나 반대로 여러 개의 장치를 묶어 하나의 장치인 것처럼 사용자에게 공유자원으로 제공
+
+= 하나의 자원을 쪼개서 쓰거나, 여러개의 자원을 하나인것 처럼 묶어서 쓸 수 있도록 해주는 것
+
+= 1개 이상의 운영체제를 가동
+
+![Untitled](Born2beRoot%207668c4f1dbcd4af3a537143bb48d6f79/Untitled.png)
+
+- 가상화의 대상이 되는 컴퓨팅 자원 : 프로세서(CPU), 메모리(Memory), 스토리지(Storage), 네트워크(Network)
+
+### OS - Debian, CentOS
+
+차이 : CentOS 가 더 유저친화적, 라이브러리가 더 많음, 커스터마이징이 더 수월, CentOs는 기업차원적인 기능이나 지원이 더 많음
+
+- 영문 설명
+    
+    Debian : Easier to install and configure so better for personal servers.
+    
+    Debian is a lot easier to update then CentOS when a new version is released. Debian is more user-friendly and supports many libraries, filesystems and architecture. It also has more options for customisation. If you are a larger business CentOS offers more Enterprise features and excellent support for the Enterprise software.
+    
+
+### LVM
+
+= Logical Volume Manager (논리 볼륨 관리자)
+
+- **디스크를 효율적으로 관리하고 사용하는 방법**
+- 리눅스 안에서 하나의 디스크를 여러 파티션으로 분할해서 파일 시스템을 사용해 특정 디렉터리와 연결시켜 사용하게 된다. 하드디스크를 파티션으로 나눌 경우 물리적인 개념이 강해서 고정적인 용량으로 사용하게 된다.
+    
+    → 따라서 디스크의 추가/제거 시에 별도로 복잡한 작업이 필요하게 되고 데이터 관리가 불편할 수 있다.
+    
+- LVM은 **파티션을 논리적인 개념인 볼륨으로 나눠서 더 유동적으로 디스크의 용량을 관리**할 수 있다.
+볼륨은 기본적으로 단일 파티션에 상주하게 되지만 다수의 파티션을 하나의 볼륨으로 관리할 수도 있다.
+→여러 파티션을 합치거나 분할하기에 용이해서 유용하게 사용할 수 있습니다.
+- 추가 설명
+    - 논리 볼륨을 호율적이고 유연하게 관리하기 위한 커널(운영체제)의 한 부분이자 프로그램
+    - 기존 방식에서는 파일시스템(FAT, NTFS, EXT 시리즈…)이 블록 장치에 직접 접근해서 읽고/쓰고를 했다.
+    - LVM을 사용하면 파일 시스템이 LVM이 만든 가상의 블록 장치에 읽고/쓰기 수행
+    - **유연한 용량, 크기 조정 가능한 스포리지 풀(Pool)**, 온라인 데이터 재배치
+    - 편의에 따라 장치 이름 지정, 디스크 스트라이핑, 미러 볼륨, 불륨 스냅샷
+    - 영문 설명
+        
+        Logical Volume Manager – allows us to easily manipulate the partitions or logical volume on a storage device.
+        
+    
+
+### APT vs. Aptitude
+
+= Advanced Packaging Tool “우분투 패키지 관리 툴”
+
+- APT  (오픈소스 툴)
+    - 소프트웨어 설치 및 제거 관리
+    - command-line tool = GUI 없음
+    - package는 ‘/etc/apt/sources.list’ 안에 소스를 가져야 함, dependencies list도 포함해야 관련 패키지를 자동으로 설치함
+- Aptitude
+    - user-interface
+    - 주요 패키지 작업 과정을 자동화 → 쉽게 사용 가능
+- dpkg
+    - Cd룸이나 다른 디스크장치에 있는 .deb 파일을 제어하는 경우에 일반적으로 사용됨
+    - apt보다는 낮은 수준에서 작업이 수행된다. apt는 우분투의 소프트웨어를 관리하기 위해 내부적으로 dpkg를 이용한다. 보통 apt명령 만으로 충분하지만 시스템에 있는 특정 파일이 어떤 패키지에 포함되는지 등의 확인 작업을 수행하기 위해 dpkg명령이 필요
+
+### SELinux vs. AppArmor
+
+접근 통제 : DAC, MAC
+
+DAC(임의접근제어, Discretionary Access Control) : 소유자가 판단에 의해 권한을 줄 수 있음
+
+MAC(강제접근통제, Mandatory Access Control) : 미리 정해진 정책과 보안 등급에 기반하여 접근을 통제하는 모델, 소유자여도 정책에 어긋나면 접근 불가
+
+- SELinux (Security Enhanced Linux)
+    - 관리자가 시스템 액세스 권한을 효과적으로 제어할 수 있게 하는 Linux 시스템용 보안 아키텍처다.
+    - MAC - 시스템 전체에 보안 설정
+    - 모든 걸 차단하고 필요한 것만 허용한다.
+    - SELinux는 setuid 비트가 켜져 있거나 루트로 실행되는 데몬 프로세스 프로그램들은 샌드박스안에서 별도의 도메인으로 격리되어 낮은 등급으로 실행되므로 루트 권한을 탈취해도 해당 도메인에만 영향을 미치고 전체 시스템에 미치는 영향을 최소화 한다.
+- AppArmor (Application Armor)
+    - 시스템 관리자가 프로그램 프로필 별로 프로그램의 역량을 제한할 수 있게 해주는 리눅스 커널 보안 모듈이다.
+    - MAC - 개별 응용프로그램을 보호. 응용프로그램 단위 보안.
+
+### Cron
+
+유닉스 계열 컴퓨터 운영 체제의 시간 기반 잡 스케줄러
+
+crontab (cron table) 파일에 의해 구동됨 - 셸 명령어들이 주어진 일정에 주기적으로 실행하도록 규정해놓은 것
+
+```
+ # ┌───────────── min (0 - 59)
+ # │ ┌────────────── hour (0 - 23)
+ # │ │ ┌─────────────── day of month (1 - 31)
+ # │ │ │ ┌──────────────── month (1 - 12)
+ # │ │ │ │ ┌───────────────── day of week (0 - 6) (0 to 6 are Sunday to Saturday, or use names; 7 is Sunday, the same as 0)
+ # │ │ │ │ │
+ # │ │ │ │ │
+ # * * * * *  command to execute
+
+(ex) 
+0 20 * * * /home/oracle/scripts/export_dump.sh 
+# 매일 20시 (오후 8시)에 export_dump.sh 실행
+```
+
+- `cd /usr/local/bin` – to show monitoring.sh
+- `sudo crontab -u root -e` – to edit the cron job
+- `change script to */1 * * * * sleep 30s && script path` – to run it every 30 seconds, delete the line to stop the job from running.
+
+### UFW(Uncomplicated Firewall)
+
+데비안 계열 및 다양한 리눅스 환경에서 작동되는 사용하기 쉬운 방화벽 관리 프로그램
+
+- 사용하기 쉽게 설계된 넷필터 방화벽을 관리하는 프로그램
+- 간단한 명령 및 명령수가 적은 명령줄 인터페이스를 사용하는것이 특징
+
+### SSH(=secure shell)
+
+네트워크 보안 도구 중 하나로 원격접속을 안전하게 할 수 있게 해주는 프로토콜
+
+## 관련 명령어, 실행(**UFW, Group, Host, lsblk, SSH)**
+
+`shasum Born2BeRoot.vdi`
+
+- `lsblk` to display the partitions
+- `sudo ufw status`
+- `sudo systemctl status ssh`
+- `getent group sudo`
+- `getent group user42`
+- `sudo adduser new username`
+- `sudo groupadd groupname` – add new user group;
+- `sudo usermod -aG group username` - add user to user group
+- `sudo chage -l username` - check password expire rules
+- `hostnamectl`
+- `hostnamectl set-hostname new_hostname` - to change the current hostname
+- `sudo nano /etc/hosts` - change current hostname to new hostname
+- `dpkg -l | grep sudo –` to show that sudo is installed
+- `sudo ufw status numbered`
+- `sudo ufw allow port-id`
+- `sudo ufw delete rule number`
+- `ssh your_user_id@127.0.0.1 -p 4242` - do this in terminal to show that SSH to port 4242 is working
+- `chage -l your_new_username` - check if the password rules are working in users****
+- **Password Rules :** For the password rules, we use the password quality checking library and there are two files the common-password file which sets the rules like upper and lower case characters, duplicate characters etc and the login.defs file which stores the password expiration rules (30 days etc). Sudo nano /etc/login.defs Sudo nano /etc/pam.d/common-password
+
+sudo aa-status : apparmor 상태 확인
+
+1. sudo 설치 & 사용자 그룹 설정
+
+- dpkg -l sudo                        : sudo 설치 여부 확인
+- groups  [유저명]                   : 유저의 그룹 확인
+- groupdel [그룹명]                : [] 그룹 삭제
+- groupadd [그룹명]               : [ ] 그룹 추가
+- usermod -aG [그룹명,그룹명, ... ] [사용자명] : 사용자를 그룹에 추가
+- usermod -g [그룹명] [사용자명] : primary group 설정
+- adduser new_username : user추가
+- id/groups [사용자명]                          : 사용자의 gruop 확인
+- userdel [사용자명]                : 사용자 삭제
+- cat /etc/passwd                   : 모든 사용자 출력
+- grep /bin/bash /etc/passwd : root과 useradd 또는 adduser를 통해 생성한 사용자 계정을 출력합니다.
+- cat /etc/group                        :그룹 목록 조회
+
+
+2. ufw(Uncomplicated Firewall)
+
+- sudo ufw status verbose  : 상태 확인
+- sudo ufw status : 포트 확인
+
+3. SSH(Secure Shell Protocol) 설정
+
+- systemctl status ssh       : openserver 가 실행중인지 여부 확인
+- vi /etc/ssh/sshd_config
+
+4. Password 정책 
+
+- sudo vi /etc/login.defs
+- sudo vi /etc/pam.d/common-password
+
+```cpp
+retry=3         : 암호 입력 3회까지
+
+minlen=10    : 암호 최소 길이 10
+
+difok=7         : 기존 암호와 달라야 하는 문자 수 7
+
+ucredit=-1    : 대문자 1개 이상
+
+dcredit=-1    : 숫자 1개 이상
+
+reject_username  : username이 그대로 또는 뒤집혀서 패스워드에 들어있는지 검사, 들어있으면 거부
+
+enforce_for_root   : root 사용자가 암호를 바꿔도 위의 조건들 적용
+```
+
+1. sudo 관련 설정
+
+```cpp
+/etc/sudoers
+
+```
+
+1. hostname
+- `hostnamectl`
+- `hostnamectl set-hostname new_hostname` - to change the current hostname
+
+- 진행과정
+    
+    ### **Part 4.1 - Installing Sudo**
+    
+    1. First type `su -` to login in as the root user.
+    2. Then type `apt-get update -y`
+    3. Then type `apt-get upgrade -y`
+    4. Then type `apt install sudo`
+    5. Then type `su -`
+    6. Then type `usermod -aG sudo your_username` to add user in the sudo group (To check if user is in sudo group, type `getent group sudo`)
+    7. Type `sudo visudo` to open sudoers file
+    8. Lastly find - # User privilege specification, type `your_username ALL=(ALL) ALL`
+    
+    ### **Part 4.2 - Installing Git and Vim**
+    
+    1. First type `apt-get update -y`
+    2. Then type `apt-get upgrade -y`
+    3. Then type `apt-get install git -y` to install Git
+    4. Then type `git --version` to check the Git Version
+    5. Then Type `sudo apt-get install wget` to get wget, a free and open source tool for downloading files from web repositories
+    6. Lastly type `sudo apt-get install vim` to install Vim
+    
+    ### **Part 4.3 - Installing and Configuring SSH (Secure Shell Host)**
+    
+    1. First type `sudo apt-get update`
+    2. Type `sudo apt install openssh-server`
+    3. Type `sudo systemctl status ssh` to check SSH Server Status
+    4. Type `service ssh restart` to restart the SSH Service
+    5. Type `sudo nano /etc/ssh/sshd_config`
+    6. Find this line `#Port22`
+    7. Change the line to `Port 4242` without the # (Hash) in front of it
+    8. Save and Exit Vim
+    9. Then type `sudo grep Port /etc/ssh/sshd_config` to check if the port settings are right
+    10. Lastly type `sudo service ssh restart` to restart the SSH Service
+    
+    ### **Part 4.4 - Installing and Configuring UFW (Uncomplicated Firewall)**
+    
+    1. First type `apt-get install ufw` to install UFW
+    2. Type `sudo ufw enable` to inable UFW
+    3. Type `sudo ufw status numbered` to check the status of UFW
+    4. Type `sudo ufw allow ssh` to configure the Rules
+    5. Type `sudo ufw allow 4242` to configure the Port Rules
+    6. Lastly Type `sudo ufw status numbered` to check the status of UFW 4242 Port
+    
+    ## **Part 5 Connecting to SSH**
+    
+    1. To exit your Virtual Machine and use your mouse, press `command` on your Apple Keyboard and your mouse should appear
+    2. Go to your Virtual Box Program
+    3. Click on your Virtual Machine and select `Settings`
+    4. Click `Network` then `Adapter 1` then `Advanced` and then click on `Port Forwarding`
+        
+        ![https://user-images.githubusercontent.com/58959408/174720900-39eda7e0-9be8-453c-94f1-4aa1a6b10951.png](https://user-images.githubusercontent.com/58959408/174720900-39eda7e0-9be8-453c-94f1-4aa1a6b10951.png)
+        
+    5. Change the Host Port and Guest Port to `4242`
+        
+        ![https://user-images.githubusercontent.com/58959408/174720987-e8de3bf9-2ffa-40ca-9d5c-4d0dea9d0b30.png](https://user-images.githubusercontent.com/58959408/174720987-e8de3bf9-2ffa-40ca-9d5c-4d0dea9d0b30.png)
+        
+    6. Then head back to your Virtual Machine
+    7. Type `sudo systemctl restart ssh` to restart your SSH Server
+    8. Type `sudo service sshd status` to check your SSH Status
+    9. Open an iTerm and type the following `ssh your_username@127.0.0.1 -p 4242`
+    10. Lastly type `exit` to quit your SSH iTerm Connection
+    
+    ## **Part 6 - Continue Configurating Your Virtual Machine**
+    
+    ### **Part 6.1 - Setting Password Policy**
+    
+    1. First type `sudo apt-get install libpam-pwquality` to install Password Quality Checking Library
+    2. Type `sudo vim /etc/pam.d/common-password`
+    3. Find the following line - password [success=2 default=ignore] pam_unix.so obscure sha512 or something similar
+    4. Go to the end of that line and add in `minlen=10`
+    - 4.1 The line should now look like this `password [success=2 default=ignore] pam_unix.so obscure sha512 minlen=10`
+    1. Now find this line - password requisite pam_pwquality.so retry=3
+    - 5.1 Edit that line to look like this - `password requisite pam_pwquality.so retry=3 lcredit =-1 ucredit=-1 dcredit=-1 maxrepeat=3 usercheck=0 difok=7 enforce_for_root`
+    
+    Your /etc/pam.d/common-password file should look like this:
+    
+    ![https://user-images.githubusercontent.com/58959408/174722949-d55d7227-a304-4880-b0fa-544d2d7ded16.png](https://user-images.githubusercontent.com/58959408/174722949-d55d7227-a304-4880-b0fa-544d2d7ded16.png)
+    
+    1. Save and Exit Vim
+    2. Next type in your Virtual Machine `sudo vim /etc/login.defs`
+    3. Find this part `PASS_MAX_DAYS 9999` `PASS_MIN_DAYS 0` `PASS_WARN_AGE 7`
+    4. Change that part to `PASS_MAX_DAYS 30` and `PASS_MIN_DAYS 2` keep `PASS_WARN_AGE 7` as the same
+    5. Lastly type `sudo reboot` to reboot the change affects
+    
+    ### **Part 6.2 - Creating a Group**
+    
+    1. First type `sudo groupadd user42` to create a group
+    2. Then type `sudo groupadd evaluating` to assign user42 to the evaluating group
+    3. Lastly type `getent group` to check if the group has been created
+    
+    ### **Part 6.3 - Creating a User and Assigning Them Into The Group**
+    
+    1. First type `cut -d: -f1 /etc/passwd` to check all local users
+    2. Type `sudo adduser new_username` to create a username - write down your new_username, as you will need this later on.
+    - 2.1 Type `sudo usermod -aG user42 your_username`
+    - 2.2 Type `sudo usermod -aG evaluating your_new_username`
+    1. Type `getent group user42` to check if the user is the group
+    2. Type `getent group evaluating` to check the group
+    3. Type `groups` to see which groups the user account belongs to
+    4. Lastly type `chage -l your_new_username` to check if the password rules are working in users
+    
+    ### **Part 6.4 - Creating sudo.log**
+    
+    1. Type `cd var/log/touch sudo.log` to create a sudo.log file
+    2. Then type `cd` to head back to root
+    
+    ### **Part 6.4.1 - Configuring Sudoers Group**
+    
+    1. First type `sudo vim /etc/sudoers` to go the sudoers file
+    2. Now edit your sudoers file to look like the following by adding in all of the defaults in the image below -
+        
+        ![https://user-images.githubusercontent.com/58959408/174725518-0ebf1dac-4126-4869-9ba0-b1d05ce313c9.png](https://user-images.githubusercontent.com/58959408/174725518-0ebf1dac-4126-4869-9ba0-b1d05ce313c9.png)
+        
+    
+    ```
+    Defaults	env_reset
+    Defaults	mail_badpass
+    Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/bin:/sbin:/bin"
+    Defaults	badpass_message="Password is wrong, please try again!"
+    Defaults	passwd_tries=3
+    Defaults	logfile="/var/log/sudo.log"
+    Defaults	log_input, log_output
+    Defaults	requiretty
+    
+    ```
+    
+    ### **Part 6.5 - Crontab Configuation (Last Part Before The Defence)**
+    
+    1. First type `sudo apt-get update -y`
+    2. Then type `sudo apt-get install -y net-tools` to install the netstat tools
+    3. Then type `cd /usr/local/bin/
+    4. Then type `touch monitoring.sh`
+    5. Lastly type `chmod 777 monitoring.sh`
+    
+    ### **Part 6.5.1 - Copy Text Below onto Virtual Machine**
+    
+    1. Copy this text (To copy the text below, hover with your mouse to the right corner of the text below and a copy icon will appear).
+    
+    ```
+    #!/bin/bash
+    arc=$(uname -a)
+    pcpu=$(grep "physical id" /proc/cpuinfo | sort | uniq | wc -l)
+    vcpu=$(grep "^processor" /proc/cpuinfo | wc -l)
+    fram=$(free -m | awk '$1 == "Mem:" {print $2}')
+    uram=$(free -m | awk '$1 == "Mem:" {print $3}')
+    pram=$(free | awk '$1 == "Mem:" {printf("%.2f"), $3/$2*100}')
+    fdisk=$(df -BG | grep '^/dev/' | grep -v '/boot$' | awk '{ft += $2} END {print ft}')
+    udisk=$(df -BM | grep '^/dev/' | grep -v '/boot$' | awk '{ut += $3} END {print ut}')
+    pdisk=$(df -BM | grep '^/dev/' | grep -v '/boot$' | awk '{ut += $3} {ft+= $2} END {printf("%d"), ut/ft*100}')
+    cpul=$(top -bn1 | grep '^%Cpu' | cut -c 9- | xargs | awk '{printf("%.1f%%"), $1 + $3}')
+    lb=$(who -b | awk '$1 == "system" {print $3 " " $4}')
+    lvmu=$(if [ $(lsblk | grep "lvm" | wc -l) -eq 0 ]; then echo no; else echo yes; fi)
+    ctcp=$(ss -neopt state established | wc -l)
+    ulog=$(users | wc -w)
+    ip=$(hostname -I)
+    mac=$(ip link show | grep "ether" | awk '{print $2}')
+    cmds=$(journalctl _COMM=sudo | grep COMMAND | wc -l)
+    wall "	#Architecture: $arc
+    	#CPU physical: $pcpu
+    	#vCPU: $vcpu
+    	#Memory Usage: $uram/${fram}MB ($pram%)
+    	#Disk Usage: $udisk/${fdisk}Gb ($pdisk%)
+    	#CPU load: $cpul
+    	#Last boot: $lb
+    	#LVM use: $lvmu
+    	#Connections TCP: $ctcp ESTABLISHED
+    	#User log: $ulog
+    	#Network: IP $ip ($mac)
+    	#Sudo: $cmds cmd"
+    
+    ```
+    
+    1. Then open up a iTerm2 seperate from your Virtual Machine and type in iTerm `ssh your_host_name42@127.0.0.1 -p 4242` and then type your password, when it asks for it.
+    2. Then type `cd /usr/local/bin/vim monitoring.sh` and paste the text below in the vim monitoring.sh by doing `command` + `v` on your Apple keyboard.
+    3. Save and Exit your `monitoring.sh`
+    - 4.1 - Then type `exit` to exit the iTerm SSH Login.
+    - 4.2 - Then go back to your Virtual Machine (not iTerm) and continue on with the steps below.
+    1. Then type `sudo visudo` to open your sudoers file
+    2. Add in this line `your_username ALL=(ALL) NOPASSWD: /usr/local/bin/monitoring.sh` under where its written %sudo ALL=(ALL:ALL) ALL
+    3. It should look like this
+        
+        ![https://user-images.githubusercontent.com/58959408/174727595-11dbb2f9-9c34-4d11-870b-f832ea4a9224.png](https://user-images.githubusercontent.com/58959408/174727595-11dbb2f9-9c34-4d11-870b-f832ea4a9224.png)
+        
+    4. Then exit and save your sudoers file
+    5. Now type `sudo reboot` in your Virtual Machine to reboot sudo
+    6. Type `sudo /usr/local/bin/monitoring.sh` to execute your script as su (super user)
+    7. Type `sudo crontab -u root -e` to open the crontab and add the rule
+    8. Lastly at the end of the crontab, type the following `/10 * * * * /usr/local/bin/monitoring.sh` this means that every 10 mins, this script will show
+    
+    ## **Part 7 - Signature.txt**
+    
+    To generate a `signature.txt` number (Warning: before you generate a signature.txt, please turn off your Virtual Machine, as your signature number will be altered during the evaluation).
+    
+    1. Open iTerm and type the following `cd /goinfre/VirtualBox VMs`
+    2. Then type `shasum VirtualBox.vdi` or whatever your Virtual Machine .vdi file is called.
+    3. After a few mins, you should see an output similar to this - 6e657c4619944be17df3c31faa030c25e43e40af
+    4. Copy your signature number and create a .txt file and paste it in there, ready for submission.
+    
+
+[⬆️ Go To Index ](#Index)
+
+---
+
+# 🚨 Minishell
+
+- 테스트 케이스
+    
+    ```c
+    // echo 테스트
+    echo $?
+    echo $?
+    echo ??
+    echo ?
+    echo $??
+    echo $USERname
+    echo $USER name
+    echo "$USER na"me
+    echo '$USER na'me
+    echo "$$USER"
+    echo hi$USER
+    echo hi"$USER"
+    echo $USEEER
+    echo ?$USER
+    echo hell"o"" "from " 42"
+    echo "$USER ?"
+    // ls 테스트
+    ls 
+    ls -l
+    ls -al
+    // quit, 반환값 테스트
+    ./minishell
+    quit 113
+    echo $?
+    wrongcmd
+    echo $?
+    ls
+    echo $?
+    // 잡다하게 섞은거
+    < infile cat
+    < infile cat | grep a
+    < infile cat | grep a | wc
+    < infile cat | grep a | wc -l
+    cat < infile
+    // 환경변수, export, unset
+    env
+    env | grep SHLVL
+    ./minishell
+    env | grep SHLVL -> SHLVL 값 바껴야됨.
+    export a=b b=c c=d
+    export a=aa b=cc
+    export A=B B=C
+    unset a
+    unset b c A B
+    // cd
+    cd ~
+    cd
+    cd -
+    echo $OLDPWD -> OLDPWD가 변경되야됨.
+    // ctrl + [d, c, \] 테스트
+    // pwd 테스트
+    pwd
+    // heredoc + append
+    << eof cat >> infile -> infile 뒤에 추가됨
+    
+    ``
+    << HERE_DOC > a.txt | cat a.txt | wc -l
+    << HERE_DOC > a.txt | cat a.txt
+    ls -al | > a.txt
+    ls -al | cat
+    ``
+    ```
+
+# 💡 배경 지식
+
+[https://yechoi.tistory.com/23](https://yechoi.tistory.com/23)
+
+[http://web.cse.ohio-state.edu/~mamrak.1/CIS762/pipes_lab_notes.html](http://web.cse.ohio-state.edu/~mamrak.1/CIS762/pipes_lab_notes.html)
+
+### 메인함수의 매개변수 - char* envp
+
+```c
+int main(int argc, char *argv[], char *envp[])
+{
+    while(*envp)
+        printf("%s\n",*envp++);
+}
+```
+
+`char** envp` : 프로세스가 실행될 때 받아온 최초의 환경 변수를 개발자가 확인할 수 있도록 제공되는 것, 저장 형식은 argv와 동일
+
+### 환경변수(예)
+
+```c
+USER=seungwon
+MallocNanoZone=0
+__CFBundleIdentifier=com.microsoft.VSCode
+COMMAND_MODE=unix2003
+LOGNAME=seungwon
+PATH=/Users/seungwon/.nvm/versions/node/v10.16.3/bin:/Users/seungwon/bin:/usr/local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin:/Users/seungwon/.zsh/misc:/Users/seungwon/.nvm/versions/node/v10.16.3/bin:/Users/seungwon/bin
+SSH_AUTH_SOCK=/private/tmp/com.apple.launchd.v5FAUjREl6/Listeners
+SHELL=/bin/zsh
+HOME=/Users/seungwon
+__CF_USER_TEXT_ENCODING=0x1F5:0x0:0x0
+TMPDIR=/var/folders/3p/h73tfmps7ts7_6p3h2sr_2rc0000gn/T/
+XPC_SERVICE_NAME=0
+XPC_FLAGS=0x0
+ORIGINAL_XDG_CURRENT_DESKTOP=undefined
+SHLVL=1
+PWD=/Users/seungwon/Desktop/42Seoul_cadet/minishell/최종
+OLDPWD=/Users/seungwon/Desktop/42Seoul_cadet/minishell/최종
+ZSH=/Users/seungwon/.oh-my-zsh
+PAGER=less
+LESS=-R
+LSCOLORS=Gxfxcxdxbxegedabagacad
+P9K_SSH=0
+EDITOR=/usr/local/bin/nvim
+NVM_DIR=/Users/seungwon/.nvm
+NVM_CD_FLAGS=-q
+NVM_BIN=/Users/seungwon/.nvm/versions/node/v10.16.3/bin
+NVM_INC=/Users/seungwon/.nvm/versions/node/v10.16.3/include/node
+TERM_PROGRAM=vscode
+TERM_PROGRAM_VERSION=1.69.2
+LANG=en_US.UTF-8
+COLORTERM=truecolor
+GIT_ASKPASS=/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/git/dist/askpass.sh
+VSCODE_GIT_ASKPASS_NODE=/Applications/Visual Studio Code.app/Contents/Frameworks/Code Helper.app/Contents/MacOS/Code Helper
+VSCODE_GIT_ASKPASS_EXTRA_ARGS=--ms-enable-electron-run-as-node
+VSCODE_GIT_ASKPASS_MAIN=/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/git/dist/askpass-main.js
+VSCODE_GIT_IPC_HANDLE=/var/folders/3p/h73tfmps7ts7_6p3h2sr_2rc0000gn/T/vscode-git-42e7251c13.sock
+TERM=xterm-256color
+P9K_TTY=old
+_P9K_TTY=/dev/ttys000
+_=/usr/bin/env
+```
+
+- exit status value
+
+[](https://www.cyberciti.biz/faq/linux-bash-exit-status-set-exit-statusin-bash/)
+
+# 💡 코드 흐름 / 함수 설명
+
+1. main함수 매개변수로 최초의 환경변수 저장(char** env)shlvl(쉘 레벨) = 현재 bash가 얼마나 깊이 중첩되어 있는지2. env에서 shlvl= 부분을 찾고 1증가 시킴
+
+3. 명령에 대한거 처리(prompt)
+
+- ctrl-c, ctrl-\
+
+- env에서 PWD가 있는지 체크(=첫실행인지 확인) -> 있으면 char*** prompt변수에 경로를 /기주능로 나누어 저장
+
+- 현재 위치 출력해서 '$>' 출력 만들기
+
+4. 실행할 명령은 char* line에 readline 함수 이용해서 저장됨
+
+처음엔 "minishell>"
+
+5. 그 이후에 파싱해서 |>\$~<에 대한 각 작업(ft_parse_args()), 각 명령에 대한 작업(do_builtin()) 수행
+
+cf.
+
+readline(char* str) == str을 터미널에 저장하고 저장한 메모리주소 반환
+
+add_history()를 통해 저장된 명령은 이후에 터미널에서 위아래 방향키로 확인 가능
+
+- 내장 함수
+    - `char	*getcwd(char *buf, size_t size)`
+        - <unistd.h>
+        - buf에 현재 작업 디렉토리 문자열을 저장, size는 버퍼의 크기
+        - 리턴 : 성공하면 현재 작업 디렉토리를, 실패하면 -1 반환
+    - **`void** (*signal(**int** signum, **void** (*handler)(**int**)))(**int**)`
+        - <signal.h>
+        - 
+- 직접 만든 함수 설명
+    - `void	*ft_gc_calloc(size_t elementCount, size_t elementSize)` 
+    : 배열포인터 생성하여 calloc(elementCount, elementSize) + 명렁어들 목록 담은 linked list에 추가 → 배열 리턴
+    - `int	ft_destlen(char **s)` : 2차원 배열 s의 행개수 리턴
+    - `int	find_in_env(t_minishell *data, char *var_env)`
+        - var_env : 찾고자 하는 환경 변수
+        - 리턴값 : 환경변수 목록(new_env) 중 몇 번째에 저장되어 있는지 인덱스 값, 없다면 0
+    - `char	**replace_exist_line_2(t_minishell *data, char *args, char **dest)`
+        - 환경변수 목록(new_env)에서 SHLVL에 해당하는 값을 찾아 1 더한값으로 갱신
+        - SHLVL에 해당하는 환경변수가 없는 경우 현재 작업 디렉토리에 대한 환경 변수를 new_nev에 `PWD=/Users/seungwon`와 같이 추가(getcwd 이용)
+    - `int	is_in_env(t_minishell *data, char *arg)`
+        - `find_in_env`와 동일, 단, 환경변수 목록에 있는지 여부만 확인→경우 1, 없는경우 0 리턴
+    - `void	prompt(t_lst_cmd *lst_cmd, t_minishell *data)`
+        - shell 역할(while 함수를 통해 프로그램 종료시까지 계속 실행)
+        
+- 구조체
+
+```c
+typedef struct s_minishell
+{
+	struct s_lst_cmd	*cmd;
+	char				**new_env; // 환경변수 목록 저장
+	char				**path;
+	char				*cd_pwd;
+	char				*pwd;
+	char				*path_temp;
+	t_lst_cmd			*start_cmd;
+	char				*line;
+	int					error;
+	int					shell_lvl;
+}t_minishell;
+
+**t_minishell data**
+```
+
+```c
+
+typedef struct s_lst_redir
+{
+	char				*file;
+	int					append;
+	struct s_lst_redir	*next;
+}t_lst_redir;
+```
+
+```c
+typedef struct s_lst_cmd
+{
+	t_lst_redir			*first_out;
+	t_lst_redir			*first_in;
+	t_lst_redir			*first_here;
+	pid_t				pid;
+	char				**args;
+	char				*path;
+	char				*relativ_path;
+	int					id;
+	int					pipe_fd[2];
+	t_lst_redir			*lst_out;
+	t_lst_redir			*lst_in;
+	t_lst_redir			*lst_herdoc;
+	struct s_minishell	*data;
+	int					fd_in;
+	int					fd_out;
+	struct s_lst_cmd	*next;
+	struct s_lst_cmd	*prev;
+}t_lst_cmd;
+
+**t_lst_cmd lst_cmd**
+```
+
+- display(prompt) - switch_play : 현재 경로
+ex) seungwon>, Users>\
+- line : 입력된 명령어 전체
+ex) cd testfolder/
+- data→new_env : 2차원 배열 (환경변수들)
+
+```c
+// ft_set_ouput_in(var);
+if (!var->lst_cmd->lst_in)
+	{
+		var->lst_cmd->lst_in = ft_create_tab(NULL);
+		var->lst_cmd->first_in = var->lst_cmd->lst_in;
+	}
+
+var->output = 1;
+//////////////////////////////////////////
+
+else if (var->output == 1)
+	{
+		var->lst_cmd->lst_in->file = ft_add_char(
+				var->lst_cmd->lst_in->file, line[var->i]);
+		var->i++;
+	}
+```
+
+```c
+var->lst_cmd->args : 명령어 parsing해서(ex. cat)
+```
