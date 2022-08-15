@@ -8,6 +8,7 @@ Ecole42-42SEOUL
 3. [Network ](#network)  
 4. [Printf : Mimic the real printf ](#printf--mimic-the-real-printf)
 5. [Java ](#Java)
+6. [Push Swap ](#Push Swap)
 ______________________________________________________________
 
 <br>  
@@ -635,3 +636,307 @@ int main(){
 3. [예외 처리](https://velog.io/@hsw08/Java-exception-handling)
 4. [객체 지향 문법](https://velog.io/@hsw08/Java-oop)
 5. [interface](https://www.notion.so/hansw/interface-9bad144b2fff44c798755d4152e64736)
+
+<br>
+<br>
+
+## Push Swap
+<h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">1. Subject 설명</h2><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>설명</p><p><a href="https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a">Push_Swap: The least amount of moves with two stacks</a></p></li></ul><h3 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">1-1. Mandatory part :<span class="Apple-converted-space"> </span><code>push_swap</code></h3><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>초기 상태</p><ul><li>스택 a, b로 이루어짐</li><li>스택 a 는 양수 또는 음수가 중복없이 들어있음</li><li>스택 b는 비어있음</li></ul></li><li><p>목표</p><ul><li>최소한의 개수의 명령어를 사용해 스택 a 에 주어진 수들을 오름차순 순으로 정렬 하는 것</li><li>사용 가능한 명령들<ul><li>sa : swap a - swap the first 2 elements at the top of stack a. Do nothing if there is only one or no elements).</li><li>sb : swap b - swap the first 2 elements at the top of stack b. Do nothing if there is only one or no elements).</li><li>ss : sa and sb at the same time. pa : push a - take the first element at the top of b and put it at the top of a. Do nothing if b is empty.</li><li>pb : push b - take the first element at the top of a and put it at the top of b. Do nothing if a is empty.</li><li>ra : rotate a - shift up all elements of stack a by 1. The first element becomes the last one.</li><li>rb : rotate b - shift up all elements of stack b by 1. The first element becomes the last one.</li><li>rr : ra and rb at the same time.</li><li>rra : reverse rotate a - shift down all elements of stack a by 1. The last element becomes the first one.</li><li>rrb : reverse rotate b - shift down all elements of stack b by 1. The last element becomes the first one.</li><li>rrr : rra and rrb at the same time.</li></ul></li></ul></li><li><p>입출력 예시</p><p><img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a31b5b51-79ff-450f-b6ad-ef5c5f83513f/Screen_Shot_2022-01-06_at_7.00.51_PM.png" alt="Screen Shot 2022-01-06 at 7.00.51 PM.png"></p></li></ul><h3 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">1-2. Bonus part :<span class="Apple-converted-space"> </span><code>checker</code></h3><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li>push_swap 프로그램 수행 후에, 스택 a의 숫자들이 정렬되어 있고 b는 비어 있는지 확인 → “OK” 출력</li><li>그 외에 “KO” 출력</li><li>standard error(주어진 숫자가 정수가 아닌 경우, 정수범위를 넘어가는 경우, 정수에 중복이 있는 경우, 출력된 명령어의 형식이 잘못된 경우) → “ERROR” 출력</li></ul><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><img src="https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d8d69552-dae2-459a-88e6-7a72597940a4/Screen_Shot_2022-01-06_at_7.06.05_PM.png" alt="Screen Shot 2022-01-06 at 7.06.05 PM.png"></p><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">2. 알고리즘 설명(push_swap)</h2><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>아이디어 : 하노이탑?</p><p><img src="https://images.velog.io/images/hsw08/post/79ad6f2b-d261-47ac-9176-93e49ca69ece/image.gif" alt="https://images.velog.io/images/hsw08/post/79ad6f2b-d261-47ac-9176-93e49ca69ece/image.gif"></p><blockquote><p>하노이 탑 게임은 아래와 같은 규칙에 따라야한다.</p></blockquote><ol><li>처음에는 모든 원반은 A기둥에 꽂혀있다.</li><li>모든 원반의 크기는 다르다.</li><li>원반은 세개의 기둥중 하나에 반드시 꽂혀야한다.</li><li>큰원반 밑에 작은원반이 있을 수 없다. 큰 원반이 아래에 있어야함.</li><li>한번에 가장 위에있는 원반 하나만을 옮길 수 있다.</li></ol></li></ul><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">🥕 전처리 : 크기순으로 인덱싱, 마킹</h2><ol style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>크기 순으로 인덱싱 ex) 2 1 3 6 5 8</p>
+
+숫자 | 인덱스
+-- | --
+2 | 1
+1 | 0
+3 | 2
+6 | 4
+5 | 3
+8 | 5
+
+</li></ul></li></ol><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">🥕  스택 A → 스택 B</h2><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-python">WHILE stack A has elements with "false" value in "Keep in Stack A" field
+      IF sa (swap a) is needed
+            perform sa (swap a) command
+            update markup
+      ELSE IF head element of stack A has "false" value in "Keep in Stack A" field
+            perform pb (push b) command
+      ELSE
+            perform ra (rotate a) command
+</code></pre><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>IF sa (swap a) is needed :</p><p>You have to perform <code>sa (swap a)</code> and then remake markup. We only have to update markup with chosen at previous steps parameters (as <code>markup_head</code>).</p><p>Then we have to compare how many elements will be kept in stack A with performed <code>sa (swap a)</code> and without it.</p><p>If after performing <code>sa (swap a)</code> more elements will be kept, it means that there is a reason to do it.</p><p>After all we have to unmake <code>sa (swap a)</code> and return result of our calculations.</p></li><li><p>swap a 가 필요한가: sa를 수행하여 기존의 markup에 갱신한다. 항상 갱신하는 것은 아니고 sa를 수행했을 때 (수행하지 않았을 때 보다) 스택에 들어있는 요소의 개수가 더 많은 경우에만 해당한다. 그렇지 않은 경우 기존의 markup으로 되돌린다.</p></li></ul><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">🥕  스택 B → 스택 A</h2><h3 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">pseudocode</h3><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code class="language-python">WHILE stack B is not empty
+      choose element in stack B for moving to stack A
+      move stack A and stack B to prepare them for pa (push a) with chosen element
+      perform pa (push a) command
+</code></pre><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>How to choose element in stack B for moving to stack A?</p><p>We have to calculate how many commands we need to perform for moving element from stack B to the top of its stack and how many commands we need to perform for moving suitable element from stack A to the top of its stack.</p><p>We have to calculate this value for each element in stack B and then choose element with the smallest calculated value and move it to stack A.</p></li><li><p>스택 A로 옮길 요소를 어떻게 결정하는가: 스택 B에 있는 각 요소에 대해서 스택 A로 옮기는데에 필요한 명령어의 개수를 계산한다</p></li></ul><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">🥕  스택 A 정렬</h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">가장 작은 요소가 스택의 가장 위에 올때까지 움직인다(회전) → ra / rra</p><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">🥕  코드 설명</h2><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>메인함수(push_swap.c)</p><pre><code class="language-c">int		main(int argc,
+			char **argv)
+{
+	t_stack				*stack_index;
+	t_stack				*stack_gt;
+	t_command_list		*commands_index;
+	t_command_list		*commands_gt;
+
+	if (argc &gt;= 2)
+	{
+		check_dups((stack_index = parse(argc, argv)));
+		
+		index_stack(stack_index);
+		opt_markup_stack(stack_index, &amp;markup_stack_index);
+		commands_index = **solve**(stack_index, &amp;markup_stack_index);
+		free_stack(stack_index);
+		
+		index_stack(stack_gt = parse(argc, argv));
+		opt_markup_stack(stack_gt, &amp;markup_stack_gt);
+		commands_gt = **solve**(stack_gt, &amp;markup_stack_gt);
+		free_stack(stack_gt);
+		
+		print_commands((commands_index-&gt;size &lt; commands_gt-&gt;size) ?
+			commands_index : commands_gt);
+		free_command_list(commands_index);
+		free_command_list(commands_gt);
+	}
+	else
+		ft_putendl(ERR_PS_USAGE);
+	return (0);
+}
+</code></pre></li><li><p>알고리즘 수행 파트(solve.c)</p><pre><code class="language-c">t_command_list	*solve(t_stack *a_stack,
+									size_t (*markup_stack)(t_stack *, t_stack_elem *))
+{
+	t_command_list	*command_list;
+	t_stack			*b_stack;
+
+	command_list = init_command_list();
+	b_stack = init_stack();
+	solve_a(a_stack, b_stack, markup_stack, command_list); //A -&gt; B
+	solve_b(a_stack, b_stack, command_list); // B-&gt;A
+	align_a(a_stack, command_list); // A정렬
+	free_stack(b_stack);
+	return (command_list);
+}
+</code></pre></li></ul><hr style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><li><p>참고자료</p><p><a href="https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a"></a><a href="https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a">https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a</a></p></li></ul>## 1. Subject 설명
+
+- 설명
+    
+    [[Push_Swap: The least amount of moves with two stacks](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a)](https://medium.com/@jamierobertdawson/push-swap-the-least-amount-of-moves-with-two-stacks-d1e76a71789a)
+    
+
+### 1-1. Mandatory part : `push_swap`
+
+- 초기 상태
+    - 스택 a, b로 이루어짐
+    - 스택 a 는 양수 또는 음수가 중복없이 들어있음
+    - 스택 b는 비어있음
+- 목표
+    - 최소한의 개수의 명령어를 사용해 스택 a 에 주어진 수들을 오름차순 순으로 정렬 하는 것
+    - 사용 가능한 명령들
+        - sa : swap a - swap the first 2 elements at the top of stack a. Do nothing if there is only one or no elements).
+        - sb : swap b - swap the first 2 elements at the top of stack b. Do nothing if there is only one or no elements).
+        - ss : sa and sb at the same time.
+        pa : push a - take the first element at the top of b and put it at the top of a. Do nothing if b is empty.
+        - pb : push b - take the first element at the top of a and put it at the top of b. Do nothing if a is empty.
+        - ra : rotate a - shift up all elements of stack a by 1. The first element becomes the last one.
+        - rb : rotate b - shift up all elements of stack b by 1. The first element becomes the last one.
+        - rr : ra and rb at the same time.
+        - rra : reverse rotate a - shift down all elements of stack a by 1. The last element becomes the first one.
+        - rrb : reverse rotate b - shift down all elements of stack b by 1. The last element becomes the first one.
+        - rrr : rra and rrb at the same time.
+- 입출력 예시
+    
+    ![Screen Shot 2022-01-06 at 7.00.51 PM.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a31b5b51-79ff-450f-b6ad-ef5c5f83513f/Screen_Shot_2022-01-06_at_7.00.51_PM.png)
+    
+
+### 1-2. Bonus part : `checker`
+
+- push_swap 프로그램 수행 후에, 스택 a의 숫자들이 정렬되어 있고 b는 비어 있는지 확인 → “OK” 출력
+- 그 외에 “KO” 출력
+- standard error(주어진 숫자가 정수가 아닌 경우, 정수범위를 넘어가는 경우, 정수에 중복이 있는 경우, 출력된 명령어의 형식이 잘못된 경우) → “ERROR” 출력
+
+![Screen Shot 2022-01-06 at 7.06.05 PM.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/d8d69552-dae2-459a-88e6-7a72597940a4/Screen_Shot_2022-01-06_at_7.06.05_PM.png)
+
+## 2. 알고리즘 설명(push_swap)
+
+- 아이디어 : 하노이탑?
+    
+    ![https://images.velog.io/images/hsw08/post/79ad6f2b-d261-47ac-9176-93e49ca69ece/image.gif](https://images.velog.io/images/hsw08/post/79ad6f2b-d261-47ac-9176-93e49ca69ece/image.gif)
+    
+    > 하노이 탑 게임은 아래와 같은 규칙에 따라야한다.
+    > 
+    1. 처음에는 모든 원반은 A기둥에 꽂혀있다.
+    2. 모든 원반의 크기는 다르다.
+    3. 원반은 세개의 기둥중 하나에 반드시 꽂혀야한다.
+    4. 큰원반 밑에 작은원반이 있을 수 없다. 큰 원반이 아래에 있어야함.
+    5. 한번에 가장 위에있는 원반 하나만을 옮길 수 있다.
+
+## 🥕 전처리 : 크기순으로 인덱싱, 마킹
+
+1. 크기 순으로 인덱싱 
+ex) 2 1 3 6 5 8
+    
+    
+    | 숫자 | 인덱스 |
+    | --- | --- |
+    | 2 | 1 |
+    | 1 | 0 |
+    | 3 | 2 |
+    | 6 | 4 |
+    | 5 | 3 |
+    | 8 | 5 |
+2. Markup : 두 가지 방식 적용 후 더 좋은 결과 출력
+    
+    `print_commands((commands_index->size < commands_gt->size) ? 
+                    commands_index : commands_gt);`
+    
+    (스택 A에 가능한 많이 유지)  `markup_head` : markup의 시작 요소
+    
+    - 크기 순 : 스택 A에 들어 있는 이전 요소보다 크면 스택에 넣음
+        
+        `opt_markup_stack(stack_gt, &markup_stack_gt);`
+        
+        ex) `markup_head` = 2
+        
+        | 숫자 | 인덱스 | 스택 A에 유지 |
+        | --- | --- | --- |
+        | 2 | 1 | True |
+        | 1 | 0 | False |
+        | 3 | 2 | True |
+        | 6 | 4 | True |
+        | 5 | 3 | False |
+        | 8 | 5 | True |
+        
+        ex) `markup_head` = 1
+        
+        | 숫자 | 인덱스 | 스택 A에 유지 |
+        | --- | --- | --- |
+        | 2 | 1 | False |
+        | 1 | 0 | True |
+        | 3 | 2 | True |
+        | 6 | 4 | True |
+        | 5 | 3 | False |
+        | 8 | 5 | True |
+        
+    - (연속적인)인덱스 순 : 가장 최근에 스택 A에 넣은 요소와 인덱스가 연속인 경우 스택에 넣음
+        
+        `opt_markup_stack(stack_index, &markup_stack_index);`
+        
+        ex) `markup_head` = 2
+        
+        | 숫자 | 인덱스 | 스택 A에 유지 |
+        | --- | --- | --- |
+        | 2 | 1 | True |
+        | 1 | 0 | False |
+        | 3 | 2 | True |
+        | 6 | 4 | False |
+        | 5 | 3 | True |
+        | 8 | 5 | False |
+        |  |  |  |
+    
+
+## 🥕  스택 A → 스택 B
+
+```python
+WHILE stack A has elements with "false" value in "Keep in Stack A" field
+      IF sa (swap a) is needed
+            perform sa (swap a) command
+            update markup
+      ELSE IF head element of stack A has "false" value in "Keep in Stack A" field
+            perform pb (push b) command
+      ELSE
+            perform ra (rotate a) command
+```
+
+- IF sa (swap a) is needed :
+    
+    You have to perform `sa (swap a)` and then remake markup. We only have to update markup with chosen at previous steps parameters (as `markup_head`).
+    
+    Then we have to compare how many elements will be kept in stack A with performed `sa (swap a)` and without it.
+    
+    If after performing `sa (swap a)` more elements will be kept, it means that there is a reason to do it.
+    
+    After all we have to unmake `sa (swap a)` and return result of our calculations.
+    
+- swap a 가 필요한가:
+sa를 수행하여 기존의 markup에 갱신한다. 항상 갱신하는 것은 아니고 sa를 수행했을 때 (수행하지 않았을 때 보다) 스택에 들어있는 요소의 개수가 더 많은 경우에만 해당한다. 그렇지 않은 경우 기존의 markup으로 되돌린다.
+
+## 🥕  스택 B → 스택 A
+
+### pseudocode
+
+```python
+WHILE stack B is not empty
+      choose element in stack B for moving to stack A
+      move stack A and stack B to prepare them for pa (push a) with chosen element
+      perform pa (push a) command
+```
+
+- How to choose element in stack B for moving to stack A?
+    
+    We have to calculate how many commands we need to perform for moving element from stack B to the top of its stack and how many commands we need to perform for moving suitable element from stack A to the top of its stack.
+    
+    We have to calculate this value for each element in stack B and then choose element with the smallest calculated value and move it to stack A.
+    
+- 스택 A로 옮길 요소를 어떻게 결정하는가:
+스택 B에 있는 각 요소에 대해서 스택 A로 옮기는데에 필요한 명령어의 개수를 계산한다
+
+## 🥕  스택 A 정렬
+
+가장 작은 요소가 스택의 가장 위에 올때까지 움직인다(회전) → ra / rra 
+
+## 🥕  코드 설명
+
+- 메인함수(push_swap.c)
+    
+    ```c
+    int		main(int argc,
+    			char **argv)
+    {
+    	t_stack				*stack_index;
+    	t_stack				*stack_gt;
+    	t_command_list		*commands_index;
+    	t_command_list		*commands_gt;
+    
+    	if (argc >= 2)
+    	{
+    		check_dups((stack_index = parse(argc, argv)));
+    		
+    		index_stack(stack_index);
+    		opt_markup_stack(stack_index, &markup_stack_index);
+    		commands_index = **solve**(stack_index, &markup_stack_index);
+    		free_stack(stack_index);
+    		
+    		index_stack(stack_gt = parse(argc, argv));
+    		opt_markup_stack(stack_gt, &markup_stack_gt);
+    		commands_gt = **solve**(stack_gt, &markup_stack_gt);
+    		free_stack(stack_gt);
+    		
+    		print_commands((commands_index->size < commands_gt->size) ?
+    			commands_index : commands_gt);
+    		free_command_list(commands_index);
+    		free_command_list(commands_gt);
+    	}
+    	else
+    		ft_putendl(ERR_PS_USAGE);
+    	return (0);
+    }
+    ```
+    
+- 알고리즘 수행 파트(solve.c)
+    
+    ```c
+    t_command_list	*solve(t_stack *a_stack,
+    									size_t (*markup_stack)(t_stack *, t_stack_elem *))
+    {
+    	t_command_list	*command_list;
+    	t_stack			*b_stack;
+    
+    	command_list = init_command_list();
+    	b_stack = init_stack();
+    	solve_a(a_stack, b_stack, markup_stack, command_list); //A -> B
+    	solve_b(a_stack, b_stack, command_list); // B->A
+    	align_a(a_stack, command_list); // A정렬
+    	free_stack(b_stack);
+    	return (command_list);
+    }
+    ```
+    
+
+---
+
+- 참고자료
+    
+    [https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a](https://github.com/VBrazhnik/Push_swap/wiki/Algorithm#how-to-choose-element-in-stack-b-for-moving-to-stack-a)
